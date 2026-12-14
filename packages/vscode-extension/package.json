@@ -1,0 +1,157 @@
+{
+  "name": "devsecure-vscode",
+  "displayName": "DevSecure Code",
+  "description": "100% local malware guard, secret scanner, and verifiable client delivery reports.",
+  "version": "0.1.0",
+  "publisher": "devsecure-code",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0f172a",
+    "theme": "dark"
+  },
+  "keywords": [
+    "security",
+    "malware",
+    "supply-chain",
+    "secret-scanner",
+    "sast",
+    "audit"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dragneelito/devsecure-code"
+  },
+  "homepage": "https://github.com/Dragneelito/devsecure-code#readme",
+  "bugs": {
+    "url": "https://github.com/Dragneelito/devsecure-code/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devsecure.openMenu",
+        "title": "DevSecure: Quick Actions Menu"
+      },
+      {
+        "command": "devsecure.scanWorkspace",
+        "title": "DevSecure: Scan Workspace"
+      },
+      {
+        "command": "devsecure.generateDeliveryReport",
+        "title": "DevSecure: Generate Delivery Report"
+      },
+      {
+        "command": "devsecure.manageSecrules",
+        "title": "DevSecure: Manage .secrules (Ignore Paths, Rules & Gate)"
+      },
+      {
+        "command": "devsecure.initConfig",
+        "title": "DevSecure: Open / Create .secrules File"
+      },
+      {
+        "command": "devsecure.checkDependenciesOnline",
+        "title": "DevSecure: Check Dependencies Online (OSV.dev)"
+      },
+      {
+        "command": "devsecure.auditNodeModules",
+        "title": "DevSecure: Audit node_modules Install Hooks (Local)"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": [".secrules", ".secrules.json"],
+        "url": "./schemas/secrules.schema.json"
+      }
+    ],
+    "configuration": {
+      "title": "DevSecure Code",
+      "properties": {
+        "devsecure.autoScanOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically scan the workspace locally when opening a project."
+        },
+        "devsecure.respectGitignore": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exclude files and folders ignored by the workspace .gitignore when scanning and generating delivery reports."
+        },
+        "devsecure.enableOnlineMalwareCheck": {
+          "type": "boolean",
+          "default": false,
+          "description": "Optionally query api.osv.dev using ONLY package.json package names/versions to detect known malicious npm packages (source code is never sent)."
+        },
+        "devsecure.startupAlertMode": {
+          "type": "string",
+          "enum": [
+            "modalOnCriticalOrHigh",
+            "notification",
+            "none"
+          ],
+          "default": "modalOnCriticalOrHigh",
+          "enumDescriptions": [
+            "Show a centered modal dialog when critical or high risks are found on startup.",
+            "Show a non-blocking notification toast when any findings are detected on startup.",
+            "Only update the status bar and Problems panel silently."
+          ],
+          "description": "How DevSecure alerts you when risks are detected during startup auto-scan."
+        },
+        "devsecure.report.auditorName": {
+          "type": "string",
+          "default": "",
+          "description": "Default auditor or developer name shown on Delivery Audit Reports."
+        },
+        "devsecure.report.auditorCompany": {
+          "type": "string",
+          "default": "",
+          "description": "Default studio or company name shown on Delivery Audit Reports."
+        },
+        "devsecure.report.auditorContact": {
+          "type": "string",
+          "default": "",
+          "description": "Default contact email or website shown on Delivery Audit Reports."
+        },
+        "devsecure.report.accentColor": {
+          "type": "string",
+          "default": "#0f766e",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Hex accent color (e.g. #0f766e) for HTML Delivery Audit Reports."
+        },
+        "devsecure.report.hideCleanFilesInManifest": {
+          "type": "boolean",
+          "default": false,
+          "description": "Hide 0-finding files from the Audited Files Manifest table to keep large reports compact."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "package": "npx --yes @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@devsecure/core": "0.1.0",
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2"
+  }
+}

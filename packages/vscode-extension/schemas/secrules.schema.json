@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DevSecure Code (.secrules) Configuration",
+  "description": "Project-level configuration for DevSecure Code local security scanning and delivery reports.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ignorePaths": {
+      "type": "array",
+      "description": "Relative paths or glob patterns to exclude from scanning (e.g. \"scripts/**\", \"e2e/**\", \"**/*.spec.ts\").",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": []
+    },
+    "disabledRules": {
+      "type": "array",
+      "description": "Rule IDs to disable for this workspace. Note: THREAT-* malware rules cannot be disabled in Restricted Mode.",
+      "items": {
+        "type": "string",
+        "examples": [
+          "VULN-SQL-INTERPOLATION",
+          "VULN-DOM-XSS",
+          "VULN-SHELL-INJECTION",
+          "VULN-EVAL-EXEC",
+          "VULN-HARDCODED-JWT-SECRET",
+          "VULN-CORS-WILDCARD-CREDENTIALS",
+          "VULN-POSTMESSAGE-WILDCARD",
+          "VULN-WEAK-CRYPTO",
+          "VULN-TLS-DISABLED",
+          "VULN-CLIENT-EXPOSED-ENV",
+          "SEC-JWT-TOKEN",
+          "SEC-DOTENV-SECRET",
+          "SEC-GOOGLE-API-KEY",
+          "SEC-GENERIC-HIGH-ENTROPY"
+        ]
+      },
+      "default": []
+    },
+    "failOnSeverity": {
+      "type": "string",
+      "description": "Minimum severity level that marks a Delivery Audit Report as ACTION REQUIRED.",
+      "enum": ["critical", "high", "medium", "low"],
+      "default": "high"
+    },
+    "customRules": {
+      "type": "array",
+      "description": "Custom regex-based security rules for project-specific patterns.",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "pattern"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique rule identifier (e.g. CUSTOM-INTERNAL-TOKEN)."
+          },
+          "title": {
+            "type": "string",
+            "description": "Short human-readable rule title."
+          },
+          "category": {
+            "type": "string",
+            "enum": ["secret", "vulnerability"],
+            "default": "vulnerability"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low"],
+            "default": "medium"
+          },
+          "pattern": {
+            "type": "string",
+            "description": "JavaScript regular expression pattern."
+          },
+          "flags": {
+            "type": "string",
+            "description": "Optional RegExp flags (e.g. \"gi\").",
+            "default": "g"
+          },
+          "description": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "minEntropy": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "default": []
+    },
+    "report": {
+      "type": "object",
+      "description": "Default branding and presentation options for Delivery Audit Reports.",
+      "additionalProperties": false,
+      "properties": {
+        "clientName": { "type": "string" },
+        "projectLabel": { "type": "string" },
+        "auditorName": { "type": "string" },
+        "auditorCompany": { "type": "string" },
+        "auditorContact": { "type": "string" },
+        "deliveryNotes": { "type": "string" },
+        "accentColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#0f766e"
+        },
+        "hideCleanFilesInManifest": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  }
+}

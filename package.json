@@ -1,0 +1,20 @@
+{
+  "name": "devsecure-code",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first IDE security scanner and verifiable delivery report generator.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build:core": "npm --workspace=@devsecure/core run build",
+    "test:core": "npm --workspace=@devsecure/core test",
+    "build:vscode": "npm --workspace=devsecure-vscode run build",
+    "build": "npm run build:core && npm run build:vscode",
+    "test": "npm run test:core",
+    "package:vsix": "npm run build && npm --workspace=devsecure-vscode run package"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
